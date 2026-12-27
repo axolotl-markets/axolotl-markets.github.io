@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axolotl Markets | Prediction markets and equity research</title>
+  <meta name="description" content="An independent research project in Chicago exploring what company fundamentals can tell us about probabilities in prediction markets.">
+  <meta name="theme-color" content="#091629">
+  <meta property="og:title" content="Axolotl Markets">
+  <meta property="og:description" content="A fundamental approach to trading uncertainty.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/base.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <a class="brand" href="./index.html">Axolotl <span>Markets</span></a>
+    <nav aria-label="Project sections">
+      <a href="#data">Data</a><a href="#research">Research</a>
+      <a href="#trading">Trading</a><a href="#labs">Labs</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <div class="intro">
+      <div>
+        <p class="label">Independent research &nbsp; / &nbsp; Chicago, IL</p>
+        <h1>A fundamental approach to trading <em>uncertainty.</em></h1>
+        <p>Can an exchange beat revenue expectations even when trading volume falls? We study how company fundamentals change the odds of events traded in prediction markets.</p>
+      </div>
+
+      <figure data-demo>
+        <figcaption><span class="label">Probability study &nbsp; 01</span> <small>Illustration</small></figcaption>
+        <h2>Eight independent trials</h2>
+        <p id="explain">The bars compare the chances of each Yes count. The tallest bar marks the most likely count. The scale adjusts as you move the slider.</p>
+        <div id="bars" hidden></div>
+        <div id="controls" hidden>
+          <label for="odds">Chance of Yes per trial <output for="odds" id="value">50%</output></label>
+          <input type="range" id="odds" min="0" max="100" value="50" aria-describedby="explain">
+          <p id="summary" role="status"></p>
+        </div>
+        <p id="fallback">At 50% per trial, exactly four Yes outcomes occur about 27.3% of the time.</p>
+      </figure>
+    </div>
+
+    <section aria-labelledby="plans">
+      <h2 class="label" id="plans">Planned work</h2>
+      <details id="data">
+        <summary>Data</summary>
+        <p>Compare event contract volume across venues, then see how market share changes when sports are excluded. Each chart will identify its sources, units and coverage gaps.</p>
+      </details>
+      <details id="research">
+        <summary>Research</summary>
+        <p>Estimate an exchange’s quarterly transaction revenue by multiplying volume by the average fee earned for each product. Compare the forecast with reported earnings.</p>
+      </details>
+      <details id="trading">
+        <summary>Trading</summary>
+        <p>Record forecasts before events resolve and check how often they come true. Paper trades and live results will be reported separately. No live performance has been published.</p>
+      </details>
+      <details id="labs">
+        <summary>Labs</summary>
+        <p>Explore uncertainty through a wordmark. The two O’s in AXOLOTL will represent Yes and No. As one fills, the other empties.</p>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <small>© 2026 Axolotl Markets · Educational research only</small>
+    <a href="https://www.linkedin.com/company/144288477/">LinkedIn ↗</a>
+    <a href="https://github.com/axolotl-markets/axolotl-markets.github.io">GitHub ↗</a>
+  </footer>
+</body>
+</html>
