@@ -10,21 +10,20 @@
   <meta property="og:description" content="What does uncertainty look like? Start with eight independent trials and see how a change in probability moves the most likely outcome.">
   <meta property="og:type" content="website">
   <link rel="icon" href="../assets/branding/axolotl.svg">
-  
-  <link rel="stylesheet" href="../css/base.css">
-  <script defer src="../js/main.js"></script>
+  <link rel="stylesheet" href="../css/base.css?v=065">
+  <script defer src="../js/main.js?v=065"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header>
-    <a class="brand" href="../index.html" aria-label="Axolotl Markets home"><img alt="" src="../assets/branding/axolotl.svg" width="60" height="29"><span>Axolotl Markets</span></a>
+    <a class="brand" href="../index.html" aria-label="Axolotl Markets home"><img alt="" src="../assets/branding/axolotl.svg" width="60" height="29"><span><img class="wordmark" alt="Axolotl Markets" src="../assets/branding/wordmark.svg"></span></a>
     <button hidden type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
     <nav id="navigation" aria-label="Main">
-      <a href="../data/index.html">Data</a>
-      <a href="../research/index.html">Research</a>
-      <a href="../trading/index.html">Trading</a>
-      <a href="../labs/index.html" aria-current="page">Labs</a>
-      <a href="../about/index.html">About</a>
+      <a href="../data/index.html"><span>Data</span></a>
+      <a href="../research/index.html"><span>Research</span></a>
+      <a href="../trading/index.html"><span>Trading</span></a>
+      <a href="../labs/index.html" aria-current="page"><span>Labs</span></a>
+      <a href="../about/index.html"><span>About</span></a>
     </nav>
   </header>
   <main id="content">
@@ -40,7 +39,7 @@
         <p id="explain">Move the slider to change the chance of Yes. The tallest bar shows the most likely number of Yes outcomes. Bars scale to the peak.</p>
         <div id="bars" hidden></div>
         <div id="controls" hidden>
-          <label for="odds">Chance of Yes per trial <output for="odds" id="value">50%</output></label>
+          <label for="odds">Chance of Yes per trial &nbsp;<output for="odds" id="value">50%</output></label>
           <input type="range" id="odds" min="0" max="100" value="50" aria-describedby="explain">
           <p id="summary" role="status"></p>
         </div>
@@ -50,23 +49,23 @@
     <section aria-labelledby="plans">
       <h2 class="label" id="plans">Experiment plans</h2>
       <details>
-        <summary><span aria-hidden="true">01</span>Probability wordmark</summary>
+        <summary><span aria-hidden="true">01</span> Probability wordmark</summary>
         <p>Use the two O’s in AXOLOTL to display complementary probabilities. At 70% Yes, the second ring shows 30% No.</p>
       </details>
       <details>
-        <summary><span aria-hidden="true">02</span>Monte Carlo simulations</summary>
+        <summary><span aria-hidden="true">02</span> Monte Carlo simulations</summary>
         <p>Simulate thousands of paths and compare the frequency of outcomes with the exact probabilities.</p>
       </details>
       <details>
-        <summary><span aria-hidden="true">03</span>Decision trees</summary>
+        <summary><span aria-hidden="true">03</span> Decision trees</summary>
         <p>Trace the branches from a company announcement to changes in revenue expectations.</p>
       </details>
       <details>
-        <summary><span aria-hidden="true">04</span>Point clouds</summary>
+        <summary><span aria-hidden="true">04</span> Point clouds</summary>
         <p>Shape an axolotl from dots that spread out near even odds and settle as uncertainty falls.</p>
       </details>
       <details>
-        <summary><span aria-hidden="true">05</span>Experimental models</summary>
+        <summary><span aria-hidden="true">05</span> Experimental models</summary>
         <p>Compare a simple earnings forecast with a model that accounts for shifts in product mix.</p>
       </details>
       <p class="note">The interactive study uses mathematical probabilities. It contains no exchange prices.</p>
