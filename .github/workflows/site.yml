@@ -1,0 +1,48 @@
+name: Website
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Prepare only public files
+        run: |
+          mkdir _site
+          cp --parents index.html 404.html {data,research,trading,labs,about}/index.html css/base.css js/main.js assets/branding/{axolotl,wordmark}.svg assets/images/{data,research,trading,labs,xochimilco}.svg _site/
+      - name: Test links, assets and probability calculations
+        run: cd _site && node ../tests/check.cjs
+      - name: Check desktop and mobile in Chrome
+        run: |
+          npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.55.0
+          node tests/browser.cjs
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: _site
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
