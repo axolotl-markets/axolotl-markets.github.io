@@ -36,7 +36,7 @@ output { font: bold 1.15rem monospace; }
 #fallback { margin-top: 1rem; }
 
 nav a { color: var(--muted); padding: .65rem 0; }
-nav a[aria-current] { color: var(--pink); box-shadow: inset 0 -2px; }
+nav a[aria-current] { color: var(--pink);  }
 button { font: inherit; color: var(--pink); background: none; border: 1px solid var(--line); padding: .55rem .9rem; min-height: 44px; cursor: pointer; }
 img { width: 100%; height: auto; display: block; }
 .more { color: var(--pink); display: inline-block; padding: .65rem 0; font-weight: 600; }
@@ -136,4 +136,28 @@ main:has(.sky) > :not(.sky) { width:min(89%,1200px);margin-inline:auto; }
 @media(max-width:540px) {
   .sky svg circle { r:5px; }
   .sky button {top:5px;bottom:auto;width:30px;min-height:30px}
+}
+
+/* The home link pairs our existing head with a custom geometric wordmark. */
+.brand span { display:flex; align-items:center; min-height:1.7rem; border-color:#9a758c; }
+.brand img.wordmark { width:clamp(215px,22vw,292px); }
+nav a span { position:relative; }
+nav a[aria-current] span::after {
+  content:''; position:absolute; top:calc(100% + 3px); left:0;
+  width:100%; height:8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M0 7H20V4H25V1H35V4H40V7H60' stroke='%23e5a3b6' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+.sky::after {
+  content:''; position:absolute; inset:85% 0 0; pointer-events:none;
+  background:linear-gradient(transparent, rgba(9,22,41,.26) 44%, var(--navy));
+}
+.sky button {z-index:1}
+label[for="odds"] { gap:.75rem; }
+@media(max-width:800px){
+ .brand img.wordmark { width:clamp(130px,43vw,250px); }
+ nav a { padding-block:.95rem; }
+}
+@media(max-width:360px){
+ .brand img:not(.wordmark){width:2.1rem}
+ header {gap:.35rem}
 }
